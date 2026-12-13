@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SweetTask – Your Cute Productivity Buddy</title>
+    <meta
+      name="description"
+      content="A soft pastel productivity to-do web application with LocalStorage demo accounts, task CRUD, priority filtering, flying heart animations, and cheerful compliments."
+    />
+    <meta property="og:title" content="SweetTask – Your Cute Productivity Buddy" />
+    <meta
+      property="og:description"
+      content="A soft pastel productivity to-do web application with LocalStorage demo accounts, task CRUD, priority filtering, flying heart animations, and cheerful compliments."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./CSS/style.css" />
+    <link rel="stylesheet" href="./CSS/dashboard.css" />
+  </head>
+  <body>
+    <header class="st-header">
+      <div class="st-container st-header-inner">
+        <a href="index.html" class="st-brand" aria-label="SweetTask Home">
+          <span class="st-brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </span>
+          <span>SweetTask</span>
+        </a>
+
+        <nav class="st-nav" aria-label="Primary Navigation">
+          <a href="#features" class="st-nav-link">Features</a>
+          <a href="#workflow" class="st-nav-link">Workflow</a>
+          <a href="#preview" class="st-nav-link">Preview</a>
+          <a href="login.html" class="st-nav-link" id="nav-auth-link">Sign In</a>
+        </nav>
+
+        <div class="st-header-actions">
+          <a href="register.html" class="st-btn st-btn-primary" id="header-primary-cta">Get Started</a>
+        </div>
+
+        <button
+          type="button"
+          class="st-mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="st-mobile-nav" id="mobile-nav-drawer">
+        <a href="#features">Features</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#preview">Preview</a>
+        <a href="login.html" id="mobile-auth-link">Sign In</a>
+        <a href="register.html" class="st-btn st-btn-primary" id="mobile-primary-cta">Get Started</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="st-hero">
+        <div class="st-container st-hero-grid">
+          <div class="st-hero-copy">
+            <span class="st-kicker">Your Cute Productivity Buddy</span>
+            <h1 class="st-hero-title">Plan gentle days and celebrate every small win.</h1>
+            <p class="st-hero-subtitle">
+              SweetTask brings calm pastel clarity to your daily to-do list. Organize priorities,
+              track your progress, and enjoy flying hearts with uplifting compliments every time you
+              check off a task.
+            </p>
+            <div class="st-hero-actions">
+              <a href="register.html" class="st-btn st-btn-primary" id="hero-primary-cta">Create Free Account</a>
+              <a href="login.html" class="st-btn st-btn-secondary" id="hero-secondary-cta">Sign In</a>
+            </div>
+            <div class="st-hero-meta">
+              <span>100% browser-based</span>
+              <span aria-hidden="true">·</span>
+              <span>Separate user task lists via LocalStorage</span>
+              <span aria-hidden="true">·</span>
+              <span>No subscriptions required</span>
+            </div>
+          </div>
+
+          <div class="st-hero-media">
+            <img
+              src="./images/hero-desk.jpg"
+              alt="Sunlit desk with a cream linen planner, peach sticky notes, lavender pen, and blush ceramic mug"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.add('is-visible');"
+            />
+            <div class="st-img-fallback" aria-hidden="true">
+              <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+              </svg>
+              <strong>SweetTask Workspace</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="st-section" id="features">
+        <div class="st-container">
+          <div class="st-section-header">
+            <h2 class="st-section-title">Designed to keep focus warm, clear, and rewarding</h2>
+            <p class="st-section-desc">
+              Every tool you need to manage personal goals without visual clutter or complicated setup.
+            </p>
+          </div>
+
+          <div class="st-feature-grid">
+            <article class="st-feature-card">
+              <div class="st-feature-icon st-feature-icon--peach" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <h3>Effortless Task Control</h3>
+              <p>
+                Create, edit, search, and sort tasks by newest, due date, or priority level with instant visual updates.
+              </p>
+            </article>
+
+            <article class="st-feature-card">
+              <div class="st-feature-icon st-feature-icon--lavender" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                </svg>
+              </div>
+              <h3>Flying Hearts &amp; Compliments</h3>
+              <p>
+                Every completed task launches floating pastel hearts and a cheerful compliment toast to keep momentum high.
+              </p>
+            </article>
+
+            <article class="st-feature-card">
+              <div class="st-feature-icon st-feature-icon--orange" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
+              <h3>Personal Demo Accounts</h3>
+              <p>
+                Register your own local profile and switch accounts anytime—your saved tasks stay safely isolated in your browser.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="st-section" id="workflow">
+        <div class="st-container">
+          <div class="st-workflow-panel">
+            <div>
+              <h2 class="st-section-title">How your daily flow works</h2>
+              <p class="st-section-desc" style="margin-bottom: 24px;">
+                Start in seconds on any device and pick up right where you left off.
+              </p>
+              <ol class="st-step-list">
+                <li class="st-step-item">
+                  <span class="st-step-num">1</span>
+                  <div>
+                    <h4>Create your demo profile</h4>
+                    <p>Sign up on the registration page or try the instant demo login to open your personal workspace.</p>
+                  </div>
+                </li>
+                <li class="st-step-item">
+                  <span class="st-step-num">2</span>
+                  <div>
+                    <h4>Capture tasks with clear priorities</h4>
+                    <p>Set High, Medium, or Low priority, pick a category, and add due dates that highlight automatically.</p>
+                  </div>
+                </li>
+                <li class="st-step-item">
+                  <span class="st-step-num">3</span>
+                  <div>
+                    <h4>Check off &amp; feel appreciated</h4>
+                    <p>Click any completion circle to trigger a flying heart celebration and watch your progress bar fill.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="st-preview-board" id="preview" aria-label="Interactive task celebration preview">
+              <div class="st-preview-header">
+                <span class="st-preview-title">Try a live heart celebration</span>
+                <span class="tabular-nums" style="font-size: 0.84rem; color: var(--st-ink-muted);" id="preview-progress-label">1 of 3 done</span>
+              </div>
+
+              <div class="st-preview-item">
+                <div class="st-preview-item-left">
+                  <button
+                    type="button"
+                    class="st-preview-check"
+                    data-preview-toggle
+                    aria-label="Toggle sample task: Plan morning priorities"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </button>
+                  <span class="st-preview-text">Plan morning priorities</span>
+                </div>
+                <span class="st-priority-badge st-priority-high">High</span>
+              </div>
+
+              <div class="st-preview-item">
+                <div class="st-preview-item-left">
+                  <button
+                    type="button"
+                    class="st-preview-check"
+                    data-preview-toggle
+                    aria-label="Toggle sample task: Review study flashcards"
+                    aria-pressed="false"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </button>
+                  <span class="st-preview-text">Review study flashcards</span>
+                </div>
+                <span class="st-priority-badge st-priority-medium">Medium</span>
+              </div>
+
+              <div class="st-preview-item">
+                <div class="st-preview-item-left">
+                  <button
+                    type="button"
+                    class="st-preview-check is-done"
+                    data-preview-toggle
+                    aria-label="Toggle sample task: Hydrate and stretch"
+                    aria-pressed="true"
+                  >
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </button>
+                  <span class="st-preview-text is-done">Hydrate and stretch</span>
+                </div>
+                <span class="st-priority-badge st-priority-low">Low</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="st-section">
+        <div class="st-container">
+          <div class="st-cta-banner">
+            <div>
+              <h2>Ready to organize your day with a little more joy?</h2>
+              <p>
+                Open your SweetTask dashboard in seconds and keep every task organized right in your browser.
+              </p>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+              <a href="register.html" class="st-btn st-btn-primary">Create Account</a>
+              <a href="login.html" class="st-btn st-btn-secondary">Open Login</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="st-footer">
+      <div class="st-container st-footer-inner">
+        <div>
+          <a href="index.html" class="st-brand" style="font-size: 1.1rem;">SweetTask</a>
+          <p class="st-footer-note" style="margin-top: 6px;">
+            Frontend learning project using browser LocalStorage for demo accounts and task persistence.
+          </p>
+        </div>
+        <div class="st-footer-links">
+          <a href="index.html">Home</a>
+          <a href="login.html">Login</a>
+          <a href="register.html">Register</a>
+          <a href="dashboard.html">Dashboard</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="sweet-fx-layer" id="sweet-fx-layer" aria-hidden="true"></div>
+    <div class="sweet-toast-container" id="sweet-toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module">
+      import { getCurrentSession } from './JS/auth.js';
+      import { triggerHeartBurst, showRandomCompliment } from './JS/animations.js';
+
+      // Mobile nav drawer
+      const menuBtn = document.getElementById('mobile-menu-toggle');
+      const drawer = document.getElementById('mobile-nav-drawer');
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const expanded = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!expanded));
+          drawer.classList.toggle('is-open', !expanded);
+        });
+        drawer.querySelectorAll('a').forEach((link) => {
+          link.addEventListener('click', () => {
+            menuBtn.setAttribute('aria-expanded', 'false');
+            drawer.classList.remove('is-open');
+          });
+        });
+      }
+
+      // If already signed in, update primary CTA links to point to dashboard
+      const session = getCurrentSession();
+      if (session) {
+        const headerCta = document.getElementById('header-primary-cta');
+        const mobileCta = document.getElementById('mobile-primary-cta');
+        const heroPrimary = document.getElementById('hero-primary-cta');
+        const navAuthLink = document.getElementById('nav-auth-link');
+        const mobileAuthLink = document.getElementById('mobile-auth-link');
+        if (headerCta) {
+          headerCta.textContent = 'Open Dashboard';
+          headerCta.setAttribute('href', 'dashboard.html');
+        }
+        if (mobileCta) {
+          mobileCta.textContent = 'Open Dashboard';
+          mobileCta.setAttribute('href', 'dashboard.html');
+        }
+        if (heroPrimary) {
+          heroPrimary.textContent = 'Go to My Dashboard';
+          heroPrimary.setAttribute('href', 'dashboard.html');
+        }
+        if (navAuthLink) {
+          navAuthLink.textContent = 'Dashboard';
+          navAuthLink.setAttribute('href', 'dashboard.html');
+        }
+        if (mobileAuthLink) {
+          mobileAuthLink.textContent = 'Dashboard';
+          mobileAuthLink.setAttribute('href', 'dashboard.html');
+        }
+      }
+
+      // Interactive preview toggles
+      const previewContainer = document.getElementById('preview');
+      const progressLabel = document.getElementById('preview-progress-label');
+      if (previewContainer && progressLabel) {
+        const updatePreviewCount = () => {
+          const allBtns = previewContainer.querySelectorAll('[data-preview-toggle]');
+          const doneCount = previewContainer.querySelectorAll('[data-preview-toggle].is-done').length;
+          progressLabel.textContent = `${doneCount} of ${allBtns.length} done`;
+        };
+
+        previewContainer.addEventListener('click', (event) => {
+          const btn = event.target.closest('[data-preview-toggle]');
+          if (!btn) return;
+          const willComplete = !btn.classList.contains('is-done');
+          btn.classList.toggle('is-done', willComplete);
+          btn.setAttribute('aria-pressed', String(willComplete));
+          const textEl = btn.nextElementSibling;
+          if (textEl) textEl.classList.toggle('is-done', willComplete);
+          updatePreviewCount();
+          if (willComplete) {
+            triggerHeartBurst(btn);
+            showRandomCompliment();
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

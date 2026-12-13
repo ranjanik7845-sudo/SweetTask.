@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In – SweetTask</title>
+    <meta
+      name="description"
+      content="Sign in to your SweetTask demo account to manage your daily tasks, priorities, and progress."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./CSS/style.css" />
+    <link rel="stylesheet" href="./CSS/auth.css" />
+  </head>
+  <body class="auth-page">
+    <header class="auth-topbar">
+      <div class="st-container auth-topbar-inner">
+        <a href="index.html" class="st-brand" aria-label="SweetTask Home">
+          <span class="st-brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </span>
+          <span>SweetTask</span>
+        </a>
+
+        <a href="index.html" class="auth-back-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12" />
+            <polyline points="12 19 5 12 12 5" />
+          </svg>
+          <span>Back to Home</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="auth-main">
+      <div class="auth-shell">
+        <aside class="auth-visual">
+          <img
+            src="./images/auth-stationery.jpg"
+            alt="Cream stationery cards tied with a blush pink silk ribbon on a pastel peach tray"
+            referrerpolicy="no-referrer"
+            onerror="this.style.display='none';"
+          />
+          <div class="auth-visual-scrim">
+            <div class="auth-visual-kicker">SweetTask Daily Planner</div>
+            <h2 class="auth-visual-title">Welcome back, cutie! Ready for a calm, productive day?</h2>
+            <p class="auth-visual-text">
+              Sign in to view your saved task board, check off goals, and collect your daily dose of kind reminders.
+            </p>
+          </div>
+        </aside>
+
+        <section class="auth-form-panel" aria-labelledby="login-heading">
+          <div class="auth-heading">
+            <h1 id="login-heading">Sign in to SweetTask</h1>
+            <p>Pick up right where you left off with your personal task list.</p>
+          </div>
+
+          <div class="auth-demo-notice" role="note">
+            <strong>Demo Project Notice:</strong> Authentication uses browser <code>localStorage</code> for learning and demo convenience only—do not enter real sensitive passwords.
+          </div>
+
+          <div class="auth-alert" id="login-alert" role="alert" aria-live="polite"></div>
+
+          <form class="auth-form" id="login-form" novalidate>
+            <div class="st-field">
+              <label for="login-email">Email Address</label>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                class="st-input"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+              <span class="st-field-error" id="login-email-error"></span>
+            </div>
+
+            <div class="st-field">
+              <label for="login-password">Password</label>
+              <div class="st-input-wrap">
+                <input
+                  type="password"
+                  id="login-password"
+                  name="password"
+                  class="st-input st-input--with-toggle"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+                />
+                <button
+                  type="button"
+                  class="st-toggle-password"
+                  data-toggle-password="login-password"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                </button>
+              </div>
+              <span class="st-field-error" id="login-password-error"></span>
+            </div>
+
+            <div class="auth-options-row">
+              <label class="st-checkbox-label">
+                <input type="checkbox" id="remember-me" name="rememberMe" />
+                <span>Remember me</span>
+              </label>
+            </div>
+
+            <button type="submit" class="st-btn st-btn-primary auth-submit-btn">Sign In</button>
+            <button type="button" id="demo-login-btn" class="st-btn st-btn-secondary auth-demo-fill-btn">
+              Fill Demo Account (demo@sweettask.app)
+            </button>
+          </form>
+
+          <p class="auth-footer-link">
+            New to SweetTask? <a href="register.html">Create a free demo account</a>
+          </p>
+        </section>
+      </div>
+    </main>
+
+    <script type="module" src="./JS/auth.js"></script>
+  </body>
+</html>

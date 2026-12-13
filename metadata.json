@@ -1,0 +1,6 @@
+{
+  "name": "SweetTask – Your Cute Productivity Buddy",
+  "description": "A soft pastel productivity to-do web application with LocalStorage demo accounts, task CRUD, priority filtering, flying heart animations, and cheerful compliments.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
